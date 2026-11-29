@@ -24,8 +24,10 @@ ESCUDOS_CUSTOMIZADOS = {
     "Juventus": "https://i.postimg.cc/T1ySbRDP/ae184f0d31dcb85851aaab1fd2432e40.png"
 }
 
+
 def obter_escudo_clube(nome_clube: str) -> str:
     return ESCUDOS_CUSTOMIZADOS.get(nome_clube, "")
+
 
 def zerar_estatisticas_clube(nome_clube: str) -> dict:
     return {
@@ -41,111 +43,127 @@ def zerar_estatisticas_clube(nome_clube: str) -> dict:
         "saldo_gols": 0
     }
 
+
 def obter_tabela_paulistao() -> list:
     return [zerar_estatisticas_clube(clube) for clube in ESCUDOS_CUSTOMIZADOS.keys()]
 
+
 def obter_partidas_paulistao() -> list:
     confrontos_iniciais = [
+        # 1ª RODADA — Domingo, 10 de janeiro de 2027
+        {"rodada": 1, "data": "2027-01-10", "mandante": "Juventus", "visitante": "São Bernardo", "placar": "0 x 0"},
+        {"rodada": 1, "data": "2027-01-10", "mandante": "Capivariano", "visitante": "Palmeiras", "placar": "0 x 0"},
+        {"rodada": 1, "data": "2027-01-10", "mandante": "Corinthians", "visitante": "Novorizontino", "placar": "0 x 0"},
+        {"rodada": 1, "data": "2027-01-10", "mandante": "Primavera", "visitante": "Botafogo-SP", "placar": "0 x 0"},
+        {"rodada": 1, "data": "2027-01-10", "mandante": "Ferroviária", "visitante": "Portuguesa", "placar": "0 x 0"},
+        {"rodada": 1, "data": "2027-01-10", "mandante": "Red Bull Bragantino", "visitante": "Noroeste", "placar": "0 x 0"},
+        {"rodada": 1, "data": "2027-01-10", "mandante": "Santos", "visitante": "Guarani", "placar": "0 x 0"},
+        {"rodada": 1, "data": "2027-01-10", "mandante": "São Paulo", "visitante": "Mirassol", "placar": "0 x 0"},
+
+        # 2ª RODADA — Quarta-feira, 13 de janeiro de 2027 (parcial da imagem)
+        {"rodada": 2, "data": "2027-01-13", "mandante": "Botafogo-SP", "visitante": "Juventus", "placar": "0 x 0"},
+        {"rodada": 2, "data": "2027-01-13", "mandante": "Noroeste", "visitante": "Corinthians", "placar": "0 x 0"},
+        {"rodada": 2, "data": "2027-01-13", "mandante": "Guarani", "visitante": "Red Bull Bragantino", "placar": "0 x 0"},
+        # Jogo cortado na base da imagem: Mirassol x Ferroviária...
+
+        # DEMAIS CONFRONTOS CADASTRADOS (sem rodada definida ainda)
         # SÃO PAULO
-        {"mandante": "São Paulo", "visitante": "Santos", "placar": "0 x 0"},
-        {"mandante": "São Paulo", "visitante": "Palmeiras", "placar": "0 x 0"},
-        {"mandante": "São Paulo", "visitante": "Corinthians", "placar": "0 x 0"},
-        {"mandante": "São Paulo", "visitante": "Novorizontino", "placar": "0 x 0"},
-        {"mandante": "São Paulo", "visitante": "Portuguesa", "placar": "0 x 0"},
-        {"mandante": "São Paulo", "visitante": "Botafogo-SP", "placar": "0 x 0"},
-        {"mandante": "São Paulo", "visitante": "Mirassol", "placar": "0 x 0"},
-        {"mandante": "São Paulo", "visitante": "São Bernardo", "placar": "0 x 0"},
-        
+        {"rodada": None, "data": None, "mandante": "São Paulo", "visitante": "Santos", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "São Paulo", "visitante": "Palmeiras", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "São Paulo", "visitante": "Corinthians", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "São Paulo", "visitante": "Novorizontino", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "São Paulo", "visitante": "Portuguesa", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "São Paulo", "visitante": "Botafogo-SP", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "São Paulo", "visitante": "São Bernardo", "placar": "0 x 0"},
+
         # SANTOS
-        {"mandante": "Santos", "visitante": "Palmeiras", "placar": "0 x 0"},
-        {"mandante": "Santos", "visitante": "Corinthians", "placar": "0 x 0"},
-        {"mandante": "Santos", "visitante": "Portuguesa", "placar": "0 x 0"},
-        {"mandante": "Santos", "visitante": "Red Bull Bragantino", "placar": "0 x 0"},
-        {"mandante": "Santos", "visitante": "Mirassol", "placar": "0 x 0"},
-        {"mandante": "Santos", "visitante": "Guarani", "placar": "0 x 0"},
-        {"mandante": "Santos", "visitante": "Juventus", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Santos", "visitante": "Palmeiras", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Santos", "visitante": "Corinthians", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Santos", "visitante": "Portuguesa", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Santos", "visitante": "Red Bull Bragantino", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Santos", "visitante": "Mirassol", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Santos", "visitante": "Juventus", "placar": "0 x 0"},
 
         # PALMEIRAS
-        {"mandante": "Palmeiras", "visitante": "Corinthians", "placar": "0 x 0"},
-        {"mandante": "Palmeiras", "visitante": "Red Bull Bragantino", "placar": "0 x 0"},
-        {"mandante": "Palmeiras", "visitante": "Capivariano", "placar": "0 x 0"},
-        {"mandante": "Palmeiras", "visitante": "Guarani", "placar": "0 x 0"},
-        {"mandante": "Palmeiras", "visitante": "Primavera", "placar": "0 x 0"},
-        {"mandante": "Palmeiras", "visitante": "Ferroviária", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Palmeiras", "visitante": "Corinthians", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Palmeiras", "visitante": "Red Bull Bragantino", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Palmeiras", "visitante": "Capivariano", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Palmeiras", "visitante": "Guarani", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Palmeiras", "visitante": "Primavera", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Palmeiras", "visitante": "Ferroviária", "placar": "0 x 0"},
 
         # CORINTHIANS
-        {"mandante": "Corinthians", "visitante": "Novorizontino", "placar": "0 x 0"},
-        {"mandante": "Corinthians", "visitante": "Capivariano", "placar": "0 x 0"},
-        {"mandante": "Corinthians", "visitante": "Botafogo-SP", "placar": "0 x 0"},
-        {"mandante": "Corinthians", "visitante": "Primavera", "placar": "0 x 0"},
-        {"mandante": "Corinthians", "visitante": "Noroeste", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Corinthians", "visitante": "Capivariano", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Corinthians", "visitante": "Botafogo-SP", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Corinthians", "visitante": "Primavera", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Corinthians", "visitante": "Noroeste", "placar": "0 x 0"},
 
         # NOVORIZONTINO
-        {"mandante": "Novorizontino", "visitante": "Portuguesa", "placar": "0 x 0"},
-        {"mandante": "Novorizontino", "visitante": "Red Bull Bragantino", "placar": "0 x 0"},
-        {"mandante": "Novorizontino", "visitante": "Capivariano", "placar": "0 x 0"},
-        {"mandante": "Novorizontino", "visitante": "Botafogo-SP", "placar": "0 x 0"},
-        {"mandante": "Novorizontino", "visitante": "São Bernardo", "placar": "0 x 0"},
-        {"mandante": "Novorizontino", "visitante": "Juventus", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Novorizontino", "visitante": "Portuguesa", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Novorizontino", "visitante": "Red Bull Bragantino", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Novorizontino", "visitante": "Capivariano", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Novorizontino", "visitante": "Botafogo-SP", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Novorizontino", "visitante": "São Bernardo", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Novorizontino", "visitante": "Juventus", "placar": "0 x 0"},
 
         # PORTUGUESA
-        {"mandante": "Portuguesa", "visitante": "Red Bull Bragantino", "placar": "0 x 0"},
-        {"mandante": "Portuguesa", "visitante": "Capivariano", "placar": "0 x 0"},
-        {"mandante": "Portuguesa", "visitante": "Mirassol", "placar": "0 x 0"},
-        {"mandante": "Portuguesa", "visitante": "Juventus", "placar": "0 x 0"},
-        {"mandante": "Portuguesa", "visitante": "Ferroviária", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Portuguesa", "visitante": "Red Bull Bragantino", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Portuguesa", "visitante": "Capivariano", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Portuguesa", "visitante": "Mirassol", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Portuguesa", "visitante": "Juventus", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Portuguesa", "visitante": "Ferroviária", "placar": "0 x 0"},
 
         # RED BULL BRAGANTINO
-        {"mandante": "Red Bull Bragantino", "visitante": "Capivariano", "placar": "0 x 0"},
-        {"mandante": "Red Bull Bragantino", "visitante": "Guarani", "placar": "0 x 0"},
-        {"mandante": "Red Bull Bragantino", "visitante": "Ferroviária", "placar": "0 x 0"},
-        {"mandante": "Red Bull Bragantino", "visitante": "Noroeste", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Red Bull Bragantino", "visitante": "Capivariano", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Red Bull Bragantino", "visitante": "Guarani", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Red Bull Bragantino", "visitante": "Ferroviária", "placar": "0 x 0"},
 
         # CAPIVARIANO
-        {"mandante": "Capivariano", "visitante": "Primavera", "placar": "0 x 0"},
-        {"mandante": "Capivariano", "visitante": "São Bernardo", "placar": "0 x 0"},
-        {"mandante": "Capivariano", "visitante": "Noroeste", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Capivariano", "visitante": "Primavera", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Capivariano", "visitante": "São Bernardo", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Capivariano", "visitante": "Noroeste", "placar": "0 x 0"},
 
         # BOTAFOGO-SP
-        {"mandante": "Botafogo-SP", "visitante": "Mirassol", "placar": "0 x 0"},
-        {"mandante": "Botafogo-SP", "visitante": "Guarani", "placar": "0 x 0"},
-        {"mandante": "Botafogo-SP", "visitante": "Primavera", "placar": "0 x 0"},
-        {"mandante": "Botafogo-SP", "visitante": "São Bernardo", "placar": "0 x 0"},
-        {"mandante": "Botafogo-SP", "visitante": "Juventus", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Botafogo-SP", "visitante": "Mirassol", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Botafogo-SP", "visitante": "Guarani", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Botafogo-SP", "visitante": "Primavera", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Botafogo-SP", "visitante": "São Bernardo", "placar": "0 x 0"},
 
         # MIRASSOL
-        {"mandante": "Mirassol", "visitante": "Guarani", "placar": "0 x 0"},
-        {"mandante": "Mirassol", "visitante": "Primavera", "placar": "0 x 0"},
-        {"mandante": "Mirassol", "visitante": "Juventus", "placar": "0 x 0"},
-        {"mandante": "Mirassol", "visitante": "Ferroviária", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Mirassol", "visitante": "Guarani", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Mirassol", "visitante": "Primavera", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Mirassol", "visitante": "Juventus", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Mirassol", "visitante": "Ferroviária", "placar": "0 x 0"},
 
         # GUARANI
-        {"mandante": "Guarani", "visitante": "Primavera", "placar": "0 x 0"},
-        {"mandante": "Guarani", "visitante": "Ferroviária", "placar": "0 x 0"},
-        {"mandante": "Guarani", "visitante": "Noroeste", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Guarani", "visitante": "Primavera", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Guarani", "visitante": "Ferroviária", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Guarani", "visitante": "Noroeste", "placar": "0 x 0"},
 
         # PRIMAVERA
-        {"mandante": "Primavera", "visitante": "São Bernardo", "placar": "0 x 0"},
-        {"mandante": "Primavera", "visitante": "Noroeste", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Primavera", "visitante": "São Bernardo", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Primavera", "visitante": "Noroeste", "placar": "0 x 0"},
 
         # SÃO BERNARDO
-        {"mandante": "São Bernardo", "visitante": "Juventus", "placar": "0 x 0"},
-        {"mandante": "São Bernardo", "visitante": "Ferroviária", "placar": "0 x 0"},
-        {"mandante": "São Bernardo", "visitante": "Noroeste", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "São Bernardo", "visitante": "Juventus", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "São Bernardo", "visitante": "Ferroviária", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "São Bernardo", "visitante": "Noroeste", "placar": "0 x 0"},
 
         # JUVENTUS
-        {"mandante": "Juventus", "visitante": "Ferroviária", "placar": "0 x 0"},
-        {"mandante": "Juventus", "visitante": "Noroeste", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Juventus", "visitante": "Ferroviária", "placar": "0 x 0"},
+        {"rodada": None, "data": None, "mandante": "Juventus", "visitante": "Noroeste", "placar": "0 x 0"},
 
         # FERROVIÁRIA
-        {"mandante": "Ferroviária", "visitante": "Noroeste", "placar": "0 x 0"}
+        {"rodada": None, "data": None, "mandante": "Ferroviária", "visitante": "Noroeste", "placar": "0 x 0"},
     ]
-    
+
     partidas_enriquecidas = []
     for jogo in confrontos_iniciais:
         mandante = jogo["mandante"]
         visitante = jogo["visitante"]
         partidas_enriquecidas.append({
+            "rodada": jogo.get("rodada"),
+            "data": jogo.get("data"),
             "mandante": mandante,
             "visitante": visitante,
             "escudo_mandante": obter_escudo_clube(mandante),
