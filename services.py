@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 
 """
@@ -22,10 +21,10 @@ ESCUDOS_CUSTOMIZADOS = {
     "Portuguesa": "https://i.postimg.cc/pLmRPHTG/portuguesa-logo-png-seeklogo-110983.png",
     "Red Bull Bragantino": "https://i.postimg.cc/VvZphJjW/Red-Bull-Bragantino.png",
     "Guarani": "https://i.postimg.cc/mDJ63vRY/Guarani-Futebol-Clube-logo-svg.webp",
-    "Botafogo-SP": "https://i.postimg.cc/W4tn955w/png-clipart-botafogo-futebol-clube-botafogo-de-futebol-e-regatas-campeonato-brasileiro-serie-c-espor.png",
+    "Botafogo-SP": "https://i.postimg.cc/Wbs6JZXd/png-clipart-botafogo-futebol-clube-botafogo-de-futebol-e-regatas-campeonato-brasileiro-serie-c-espor.png",
     "Mirassol": "https://i.postimg.cc/kXfKkx6L/Mirassol-Futebol-Clube-logo-(3-stars).png",
     "São Bernardo": "https://i.postimg.cc/ZYF3yY3X/Gemini-Generated-Image-16lgop16lgop16lg.png",
-    "Primavera": "https://i.postimg.cc/L5yQRNNG/logo-ebook.png",
+    "Primavera": "https://i.postimg.cc/SN5RpF2S/12155264-(1).png",
     "Capivariano": "https://i.postimg.cc/nL84knQn/capivariano.png",
     "Novorizontino": "https://i.postimg.cc/tJLJj4bZ/images-removebg-preview.png",
     "Ferroviária": "https://i.postimg.cc/66S3Ckt7/ad92fcd869cb0047d7c4af335b575762-removebg-preview.png",
@@ -127,12 +126,10 @@ def obter_partidas_paulistao() -> list:
         inicio_iso = jogo.get("inicio_iso")
         estado = _resolver_estado_partida(inicio_iso, jogo.get("placar"))
         horario_formatado = (
-            "15:00"
+            datetime.fromisoformat(inicio_iso).astimezone(TZ_SAO_PAULO).strftime("%H:%M")
             if inicio_iso
             else "Horário a definir"
         )
-        if inicio_iso:
-            horario_formatado = datetime.fromisoformat(inicio_iso).astimezone(TZ_SAO_PAULO).strftime("%H:%M")
 
         partidas_enriquecidas.append({
             "id": jogo["id"],
